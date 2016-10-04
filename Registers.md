@@ -22,3 +22,25 @@ There are sixteen 64-bit general purpose registers (GPRs).
 [______] - legacy x86 registers
 [######] - new x64 registers
 ```
+
+## Lower bits access
+```
+63               31      15   7   0
+[#################________________]RAX
+                 [________________]EAX
+                          [_______]AH
+                              [___]AL
+RAX - 64-bit
+EAX - lower 32-bit
+AX  - lower 16-bit
+AL  - lower byte
+```
+
+### For new registers
+```
+63               31      15   7   0
+[#################________________]R8 (quadword)
+                 [________________]R8D(lower doubleword)
+                          [_______]R8W(lowest word)
+                              [___]R8B(lowest byte)
+```
